@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Agentblazer Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                      <img src="Agentblazer-logo.png" alt="AgentBlazer" />
+                              </div>
+                    
+                </div>
+                <nav>
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <ul id="navMenu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link">About Us</a></li>
+                        <li><a href="events.html" class="nav-link active">Events</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title fade-in-up">Our Events</h1>
+                <p class="page-subtitle fade-in-up">Stay updated with our exciting lineup of workshops, seminars, and activities</p>
+            </div>
+        </section>
+
+        <section class="events-filter">
+            <div class="container">
+                <div class="filter-buttons fade-in-up">
+                    <button class="filter-btn active" onclick="filterEvents('all')">All Events</button>
+                    <button class="filter-btn" onclick="filterEvents('upcoming')">Upcoming</button>
+                    <button class="filter-btn" onclick="filterEvents('past')">Past Events</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="events-content">
+            <div class="container">
+                <div id="eventsContainer" class="events-container">
+                    <!-- Events will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <section class="event-highlights">
+            <div class="container">
+                <h2 class="section-title fade-in-up">Event Highlights</h2>
+                <div class="highlights-grid">
+                    <div class="highlight-card fade-in-up">
+                        <div class="highlight-icon">🏆</div>
+                        <h3>50+ Events</h3>
+                        <p>Successfully organized workshops, hackathons, and seminars</p>
+                    </div>
+                    <div class="highlight-card fade-in-up">
+                        <div class="highlight-icon">👥</div>
+                        <h3>1000+ Participants</h3>
+                        <p>Students have benefited from our diverse range of activities</p>
+                    </div>
+                    <div class="highlight-card fade-in-up">
+                        <div class="highlight-icon">🎯</div>
+                        <h3>Industry Experts</h3>
+                        <p>Renowned speakers and mentors share their knowledge</p>
+                    </div>
+                    <div class="highlight-card fade-in-up">
+                        <div class="highlight-icon">💼</div>
+                        <h3>Career Opportunities</h3>
+                        <p>Networking sessions leading to internships and jobs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="image-gallery">
+            <div class="container">
+                <h2 class="section-title fade-in-up">Event Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item fade-in-up" onclick="openImageModal('Workshop Session')">
+                        <div class="gallery-image">
+                            <div class="image-placeholder">
+                                <span>🖥️</span>
+                                <p>Workshop Session</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in-up" onclick="openImageModal('Hackathon Teams')">
+                        <div class="gallery-image">
+                            <div class="image-placeholder">
+                                <span>💻</span>
+                                <p>Hackathon Teams</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in-up" onclick="openImageModal('Award Ceremony')">
+                        <div class="gallery-image">
+                            <div class="image-placeholder">
+                                <span>🏆</span>
+                                <p>Award Ceremony</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in-up" onclick="openImageModal('Tech Talk')">
+                        <div class="gallery-image">
+                            <div class="image-placeholder">
+                                <span>🎤</span>
+                                <p>Tech Talk</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in-up" onclick="openImageModal('Team Building')">
+                        <div class="gallery-image">
+                            <div class="image-placeholder">
+                                <span>🤝</span>
+                                <p>Team Building</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in-up" onclick="openImageModal('Club Meeting')">
+                        <div class="gallery-image">
+                            <div class="image-placeholder">
+                                <span>📋</span>
+                                <p>Club Meeting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Modal -->
+        <div id="imageModal" class="modal" onclick="closeImageModal()">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-image">
+                    <div class="modal-placeholder">
+                        <span id="modalIcon">🖼️</span>
+                        <p id="modalTitle">Image Title</p>
+                        <p class="modal-description">Click anywhere to close</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="newsletter-signup">
+            <div class="container">
+                <div class="newsletter-content fade-in-up">
+                    <h2>Stay Updated</h2>
+                    <p>Subscribe to our newsletter to get notified about upcoming events and activities!</p>
+                    <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="cta-button">Subscribe</button>
+                    </form>
+                    <div id="newsletterMessage" class="newsletter-message"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="container">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                </div>
+                <p>&copy; 2024 Agentblazer Club, Anurag University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
